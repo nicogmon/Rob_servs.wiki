@@ -35,6 +35,15 @@ Durante la creación del path se eliminarán de la lista de celdas libres las in
 Al ir generando nuevas celdas del path también se eliminaran de esta ultima lista de retorno aquellas celdas que se utilicen en el path.
 Adema llevo un recuento de las celdas ya incluidas en el path como forma de verificar que nunca se pudiera dar el caso de incluir dos veces la misma celda en el path.
 
-##BSA
+## BSA
 
 El algoritmo BSA me esta dando muchos problemas para implementarlo, no se aun si es debido a un fallo en la programación del algoritmo, o fallo mio al entender las diferentes características y condiciones del algoritmo, de momento estoy utilizando el algoritmo de siempre norte para poder trabajar en la navegación.
+Conseguida una variacion del algorimo BSA que realiza espirales de manera bastante eficiente.
+
+### Navegación
+
+## Navegación principal
+Para la navegación entre coordenadas del path adyacentes hago uso de un pid de para la velocidad lineal utilizando como error el offset frontal respecto al objetivo y corrijo mi desviación con pid ángulos que hace uso del erro respecto al angulo real del robot y el ángulo correspondiente a la dirección deseada.
+
+En los casos en los que los puntos a seguir del path no son adyacentes, de momento tengo una navegación muy básica basada en la rotación del robot en la dirección del nuevo punto a alcanzar y el movimiento frontal hasta estar lo suficientemente cerca del punto de retorno. 
+Nos encontramos con el problema de que en esa linea recta que seguimos puede haber obstáculos. Me debato entre si implementar un algoritmo de descenso por gradiente o por otra parte hacer uso de un algoritmo como A* para la búsqueda de una ruta segura por las celdas no cosideradas obstaculo.
