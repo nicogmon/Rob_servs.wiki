@@ -56,7 +56,8 @@ Finalmente he optado por implementar el algoritmo BFS aplicándolo con mis celdi
 Con este algoritmo basado en siempre intentar ir al norte y en caso de encontrarnos obstáculos iterar sobre las direcciones Este, Sur y Oeste  buscando una dirección en la que no encontremos obstáculo y podamos avanzar.
 Es un algoritmo bastante simple pero que a su vez ha demostrado ser eficiente en tiempo de limpieza.
 Tiempo: 13:20  
-[Screencast from 2024-10-09 19-08-46.webm](https://github.com/user-attachments/assets/74932041-62e2-4e54-bca6-85b329aa2265)
+[Screencast from 2024-10-09 19-08-46.webm](https://github.com/user-attachments/assets/74932041-62e2-4e54-bca6-85b329aa2265)  
+
 No se incluye video de toda la resolución ya que este no es el algoritmo que nos interesa.
 
 ### Algoritmo BSA  
