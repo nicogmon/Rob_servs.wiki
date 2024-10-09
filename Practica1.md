@@ -1,5 +1,4 @@
-Welcome to the Rob_servs wiki!
-P1: Localized Vacuum Cleaner  
+# P1: Localized Vacuum Cleaner  
    
 Para la resolución de este ejercicio tendremos que hacer frente a varios problemas como puede ser la creación de un mapa útil, la localización del robot en dicho mapa, generación de una ruta efectiva y completa,incluyendo la recuperación de la ruta en caso de bloqueo y navegación eficiente y precisa por la ruta calculada, lidiando con problemas como el ruido de los actuadores los problemas de localización y odometría.
 
