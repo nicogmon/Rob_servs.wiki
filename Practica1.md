@@ -52,17 +52,20 @@ Finalmente he optado por implementar el algoritmo BFS aplicándolo con mis celdi
 
 ## Planificación de Ruta
 
-### Algoritmo Siempre Norte
-Con este algoritmo basado en siempre intentar ir al norte y en caso de encontrarnos obstáculos iterar sobre las direcciones Este, Sur y Oeste  buscando una dirección en la que no encontremos obstáculo y podamos avanzar.
-Es un algoritmo bastante simple pero que a su vez ha demostrado ser eficiente en tiempo de limpieza.
-Tiempo: 13:20  
-[Screencast from 2024-10-09 19-08-46.webm](https://github.com/user-attachments/assets/74932041-62e2-4e54-bca6-85b329aa2265)  
+### Algoritmo Siempre Norte  
+Con este algoritmo basado en siempre intentar ir al norte y en caso de encontrarnos obstáculos iterar sobre las direcciones Este, Sur y Oeste  buscando una dirección en la que no encontremos obstáculo y podamos avanzar.  
+Es un algoritmo bastante simple pero que a su vez ha demostrado ser eficiente en tiempo de limpieza.  
 
-No se incluye video de toda la resolución ya que este no es el algoritmo que nos interesa.
+Tiempo: 14:10  
 
-### Algoritmo BSA  
-Este algoritmo basado en la realización de espirales, consigue un buen barrido de áreas aunque genera mayor cantidad de puntos de bloqueo y por tanto mayor repetición de celdas al tener que navegar a los puntos de recuperación.
-Observamos que para el escenario dado obtenemos un tiempo un poco mayor que con el primer algoritmo aunque si se observa que realiza movimientos algo mas coherentes y seguramente mas eficaces en un caso de limpieza real.
+https://github.com/user-attachments/assets/ea2f24ba-5cc0-408d-b609-1fd0c4834506
+
+
+### Algoritmo BSA   
+Este algoritmo basado en la realización de espirales, consigue un buen barrido de áreas aunque genera mayor cantidad de puntos de bloqueo y por tanto mayor repetición de celdas al tener que navegar a los puntos de recuperación.  
+A pesar del mayor número de puntos de bloqueos, se observa que respecto al anterior algoritmo las zonas se limpian de forma mas completa y ha de volver a dichas zonas menor cantidad de veces generando paths de recuperación mas cortos.   
+Observamos que para el escenario dado obtenemos un tiempo un poco mayor que con el primer algoritmo aunque si se observa que realiza movimientos algo mas coherentes y seguramente mas eficaces en un caso de limpieza real.  
+
 Tiempo: 14:50
 
 https://github.com/user-attachments/assets/9fac9b77-0cc9-4380-988e-3c8f0dbcb79a
