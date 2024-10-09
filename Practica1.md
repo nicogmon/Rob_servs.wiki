@@ -40,10 +40,31 @@ Adema llevo un recuento de las celdas ya incluidas en el path como forma de veri
 El algoritmo BSA me esta dando muchos problemas para implementarlo, no se aun si es debido a un fallo en la programación del algoritmo, o fallo mio al entender las diferentes características y condiciones del algoritmo, de momento estoy utilizando el algoritmo de siempre norte para poder trabajar en la navegación.
 Conseguida una variacion del algorimo BSA que realiza espirales de manera bastante eficiente.
 
-### Navegación
+## Navegación
 
-## Navegación principal
-Para la navegación entre coordenadas del path adyacentes hago uso de un pid de para la velocidad lineal utilizando como error el offset frontal respecto al objetivo y corrijo mi desviación con pid ángulos que hace uso del erro respecto al angulo real del robot y el ángulo correspondiente a la dirección deseada.
+### Navegación principal
+Para la navegación entre coordenadas del path adyacentes hago uso de un PID de para la velocidad lineal utilizando como error el offset frontal respecto al objetivo y corrijo mi desviación con PID ángulos que hace uso del erro respecto al angulo real del robot y el ángulo correspondiente a la dirección deseada.
 
+### Navegación de recuperación
 En los casos en los que los puntos a seguir del path no son adyacentes, de momento tengo una navegación muy básica basada en la rotación del robot en la dirección del nuevo punto a alcanzar y el movimiento frontal hasta estar lo suficientemente cerca del punto de retorno. 
-Nos encontramos con el problema de que en esa linea recta que seguimos puede haber obstáculos. Me debato entre si implementar un algoritmo de descenso por gradiente o por otra parte hacer uso de un algoritmo como A* para la búsqueda de una ruta segura por las celdas no cosideradas obstaculo.
+Nos encontramos con el problema de que en esa linea recta que seguimos puede haber obstáculos. Me debato entre si implementar un algoritmo de descenso por gradiente o por otra parte hacer uso de un algoritmo como A* para la búsqueda de una ruta segura por las celdas no consideradas obstáculo.
+Finalmente he optado por implementar el algoritmo BFS aplicándolo con mis celdillas y así consiguiendo subpaths que incluyo directamente en el path final. De esta manera no debemos realizar ninguna calculo durante la navegación y así teniendo una ruta ya determinada al inicio del movimiento.
+
+## Planificación de Ruta
+
+### Algoritmo Siempre Norte
+Con este algoritmo basado en siempre intentar ir al norte y en caso de encontrarnos obstáculos iterar sobre las direcciones Este, Sur y Oeste  buscando una dirección en la que no encontremos obstáculo y podamos avanzar.
+Es un algoritmo bastante simple pero que a su vez ha demostrado ser eficiente en tiempo de limpieza.
+Tiempo: 13:20  
+[Screencast from 2024-10-09 19-08-46.webm](https://github.com/user-attachments/assets/74932041-62e2-4e54-bca6-85b329aa2265)
+No se incluye video de toda la resolución ya que este no es el algoritmo que nos interesa.
+
+### Algoritmo BSA  
+Este algoritmo basado en la realización de espirales, consigue un buen barrido de áreas aunque genera mayor cantidad de puntos de bloqueo y por tanto mayor repetición de celdas al tener que navegar a los puntos de recuperación.
+Observamos que para el escenario dado obtenemos un tiempo un poco mayor que con el primer algoritmo aunque si se observa que realiza movimientos algo mas coherentes y seguramente mas eficaces en un caso de limpieza real.
+Tiempo: 14:50
+
+https://github.com/user-attachments/assets/9fac9b77-0cc9-4380-988e-3c8f0dbcb79a
+
+
+
