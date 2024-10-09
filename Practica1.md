@@ -1,49 +1,37 @@
 Welcome to the Rob_servs wiki!
-Diseño de algoritmo de barrido siempre norte da una funcionalidad bastante buena aunque con bastante puntos sin escapatoria.
-problemas con los angulos la solucion ha sido normalizar el error angular para asegurarme siempre el giro en la mejor dirección en el movimiento frontal utilizo pid para regular la velocidad y buscar la mayor precision de avance ya que la odometria entregada por el robot no es nada fiable y con velocidades fijas el programa era incapaz de recorrer la distancia pedida sin superarla y generando colisiones.
-problemas con el mapa dada una mala representacion de obstaculos de la habitacion principal, abierta discusion en el foro de unibotics de momento se puede arreglar con el siguiente codigo que genera la porcion ausente del armario.
-```python
-x = 470 
-y = 180
-
-
-# Calcular las coordenadas de la esquina superior izquierda e inferior derecha
-x_min = max(0, x - CELL_SIZE // 2)
-x_max = min(map_array.shape[1], x + CELL_SIZE // 2)
-y_min = max(0, y - CELL_SIZE // 2)
-y_max = min(map_array.shape[0], y + CELL_SIZE // 2)
-
-# Dibujar el cuadrado relleno de color negro (0,0,0)
-#final_map[y_min:y_max][x_min:x_max] = 128
-for i in range(x_min,x_max):
-  for j in range(y_min,y_max):
-    map_array[i][j] = 0
-```
-
-Para los giros utilizo orientaciones fijas en los 4 ejes utilizando ángulos de 0, pi/2, pi, 3*pi/2 así en el movimiento frontal puedo mantener el rumbo con el pid angular y esta direccion que le sire para ir corrigiendo las imprecisiones de los actuadores del robot
+P1: Localized Vacuum Cleaner  
+   
+Para la resolución de este ejercicio tendremos que hacer frente a varios problemas como puede ser la creación de un mapa útil, la localización del robot en dicho mapa, generación de una ruta efectiva y completa,incluyendo la recuperación de la ruta en caso de bloqueo y navegación eficiente y precisa por la ruta calculada, lidiando con problemas como el ruido de los actuadores los problemas de localización y odometría.
 
 
 ## MAPA     
 ### Fase inicial
-Separación en celdillas de 16x16 se recogen los centro de dichas celdillas y se separan en dos listas: 
+Para la creación del mapa hemos seguido los siguientes pasos:  
+Separación en celdillas de 34x34 se recogen los centro de dichas celdillas y se separan en dos listas: 
 lista de celdas libres donde se situarán dichas celdas que no contengan nigún pixel de color negro
-Lista de celdas ocupadas donde encontramos el resto de celdas que si contienen pixeles negros  
+Lista de celdas de recuperacion donde donde iremos guardando aquellas celdas que nos puedan servir como punto de retorno en los casos necesarios    
 Utilizamos una función de erosión para agrandar los obstáculos de manera que podamos dejar un mayor margen al recorrer el escenario y no chocarnos con los diferentes obstáculos. 
-
+## Localización  
+Para poder localizar a nuestro robot en el mapa generado y segun los elegidos por nosotros deberemos tener una matriz de rotación y transformación de los ejes y un escalado que nos permita pasar del sistema de coordenadas métrico de gazebo a un sistema de coordenadas basado en pixeles de nuestro mapa.
+Para ello debemos elegir donde situar nuestros ejes y medir su desplazamiento gracias a las coordenadas del mundo de gazebo obtenidas con la localización que nos entrega la plataforma, y ser consciente de la rotación aplicada a los ejes así como sobre que eje se realiza dicha rotación. Ademas deberemos obtener una relación de escalada que nos relacione los metros con pixeles, esto podemos obtenerlo tomando diferentes medidas y midiendo tanto la distancia en metros que se nos da en gazebo como el numero de pixeles que separa una posición de otra de esta manera podemos estimar la escala, en mi caso nos interesa saber cuantos pixeles conformaban un metro del mundo de gazebo para poder obtener la representación de las coordenadas en pixeles. si hubiéramos querido la relación contraria habría valido con utilizar la inversa de la matriz y de la escala utilizadas en el ejercicio.
 ### Fase creación path  
 Durante la creación del path se eliminarán de la lista de celdas libres las incluidas en el path, y ademas en cada iteración se comprobaran las celdillas adyacentes para que en caso de estar libres ser añadidas como posibles celdas de retorno en los puntos de bloqueo del programa.
 Al ir generando nuevas celdas del path también se eliminaran de esta ultima lista de retorno aquellas celdas que se utilicen en el path.
 Adema llevo un recuento de las celdas ya incluidas en el path como forma de verificar que nunca se pudiera dar el caso de incluir dos veces la misma celda en el path.
+Este path que en mi caso esta representado por una lista estará compuesta por tuplas formadas por una tupla con la posición x,y siendo este este el punto central de la celdilla representado según la escala y orientación de los ejes de mi mapa, siendo estos con el eje X positivo hacia abajo y el eje Y positivo hacia la derecha según esta dibujado en la plataforma. como segundo componente, incluimos la dirección necesaria para llegar a ese punto desde el punto inmediatamente anterior, para esto mientras se escogen las celdillas del path siempre tenemos representada la dirección del robot en una variable global, que modificamos si es necesario dado un cambio de dirección y almacenamos junto a nuestras coordenadas de celdilla.
 
 ## BSA
 
 El algoritmo BSA me esta dando muchos problemas para implementarlo, no se aun si es debido a un fallo en la programación del algoritmo, o fallo mio al entender las diferentes características y condiciones del algoritmo, de momento estoy utilizando el algoritmo de siempre norte para poder trabajar en la navegación.
-Conseguida una variacion del algorimo BSA que realiza espirales de manera bastante eficiente.
+Conseguida una variación del algoritmo BSA que realiza espirales de manera bastante eficiente.
 
 ## Navegación
 
 ### Navegación principal
-Para la navegación entre coordenadas del path adyacentes hago uso de un PID de para la velocidad lineal utilizando como error el offset frontal respecto al objetivo y corrijo mi desviación con PID ángulos que hace uso del erro respecto al angulo real del robot y el ángulo correspondiente a la dirección deseada.
+Para la navegación entre coordenadas del path adyacentes hago uso de un controlador proporcional para la velocidad lineal, utilizando como error el offset frontal respecto al objetivo y corrijo mi desviación angular con otro controlador del mismo tipo, haciendo uso del error respecto al angulo real del robot y el ángulo correspondiente a la dirección deseada.  
+Observamos dos fases principales el avance en recto durante el cual se hace uso de los controladores anteriormente comentados, siendo la corrección del angular mas leve ya que esto lo utilizamos principalmente para corregir las desviaciones producidas por la imperfección derivada de los actuadores. Por otra parte el controlador de la velocidad lineal, nos sera necesario para ser capaces de alcanzar el objetivo a una velocidad adecuada, para que el robot sea capaz de realizar los desplazamientos de forma precisa apoyándose en su sistema de localización.  
+Por otra parte encontramos el caso en el que la dirección sea radicalmente diferente a la anterior y por tanto detendríamos la aceleración lineal y solo actuaríamos con velocidad angular hasta estar orientados correctamente y volver a la fase de avance. Esta diferencia de rotación podemos observarlo muy fácil gracias a la variable anteriormente comentada que nos permite tener direcciones prefijadas y exactas y por lo cual sabemos si debemos reorientarnos.
+
 
 ### Navegación de recuperación
 En los casos en los que los puntos a seguir del path no son adyacentes, de momento tengo una navegación muy básica basada en la rotación del robot en la dirección del nuevo punto a alcanzar y el movimiento frontal hasta estar lo suficientemente cerca del punto de retorno. 
