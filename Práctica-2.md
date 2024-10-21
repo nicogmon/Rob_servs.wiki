@@ -27,9 +27,14 @@ Ademas utilizo el segundo visualizador para dibujar un mapa, que me mostrara tan
 
 
 ## Navegación
-
+Para la navegación he usado el método de la biblioteca HAL que nos permite comandar al robot directamente posiciones en metros, de esta manera seguiremos los puntos del path, sabiendo que tendremos que dirigirnos al siguiente punto, una vez que la distancia euclidea entre la posición del dron y las coordenadas objetivo sea menor a 1 metro.  
+El path se habrá calculado en código secuencial permitiendo así mantener la navegación en el código iterativo sin preocuparnos del calculo de posiciones.
 
 ### Simulación batería
+Para tratar de simular la actuación del robot en un mundo real, decidiremos acabar la ejecución del recorrido del dron cuando hayan pasado 8 minutos de vuelo simulando así la duración estimada de la batería del dron en la realidad asumiendo que necesita cierto porcentaje de batería para regresar a su posición inicial y aterrizar. 
+
   
 ## Reconocimiento de personas 
-
+Para el reconocimiento de personas utilizaremos el método proporcionado por opencv cv2.CascadeClassifier() que nos permitirá mediante el uso de un clasificador en cascada entrenado en características específicas de los objetos a detectar, como caras, ojos.  
+En este caso usaremos el detector de caras que nos permitirá detectar las personas simuladas en el agua.  
+Nos encontramos con el problema de que las caras han de estar de forma vertical casi perfecta en la imagen para que el clasificador sea capaz de detectar las caras, para ello como las caras no siempre estarna en dicho angulo perfecto, rotaremos la imagen 10 grados y 35 veces para obtener la imagen rotada en todos las variaciones de 10 grados y pasaremos cada frame girado al clasificador.
