@@ -53,6 +53,6 @@ https://github.com/user-attachments/assets/1613441e-bbe4-4989-87dc-23eaecaf6c2c
 
 https://github.com/user-attachments/assets/42274e8b-0fe8-4a1c-91df-6cee63e2e73f
 
-
-Como vemos una sutil separación de 20cm causa diferencia en donde en el momento en el que detectan las caras, concluyo que la separación de metro y medio es la mas idónea dada la altura elegida de forma que no sea redundante ni excesivamente distante en rotaciones.  
+Observamos que se encuentran de manera correcta las 6 caras, para ello he mostrado el frame en el que se reconoce cada cara, siendo este reconocimiento único por ello aunque volvamos a pasar por encima de las mismas caras no cambia dicha imagen, ya que esta solo se actualiza cuando se encuentra una nueva victima.  
+En losdos intentos expuestos, podemos observar como una sutil separación de 20cm causa diferencia en el momento en el que se detectan las caras, concluyo que la separación de metro y medio es la mas idónea dada la altura elegida de forma que no sea redundante ni excesivamente distante en rotaciones.  
 He realizado también pruebas con valores como 1 metro o 2 metros siendo el primer valor muy redundante y generando un mayor tiempo de barrido por tanto barriendo menor area en  el tiempo de vuelo de 8 minutos limitado por la batería y en el caso de los 2 metros observamos el caso contrario donde no alcanza a detectar algunas caras porque no se visualizan correctamente en las imágenes que conseguimos del dron por una excesiva separación entre los recorridos de la espiral.
