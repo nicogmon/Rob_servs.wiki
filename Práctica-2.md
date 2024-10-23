@@ -42,8 +42,10 @@ Para tratar de simular la actuación del robot en un mundo real, decidiremos aca
 ## Reconocimiento de personas 
 Para el reconocimiento de personas utilizaremos el método proporcionado por opencv cv2.CascadeClassifier() que nos permitirá mediante el uso de un clasificador en cascada entrenado en características específicas de los objetos a detectar, como caras, ojos.  
 En este caso usaremos el detector de caras que nos permitirá detectar las personas simuladas en el agua.  
-Nos encontramos con el problema de que las caras han de estar de forma vertical casi perfecta en la imagen para que el clasificador sea capaz de detectar las caras, para ello como las caras no siempre estarna en dicho angulo perfecto, rotaremos la imagen 10 grados y 35 veces para obtener la imagen rotada en todos las variaciones de 10 grados y pasaremos cada frame girado al clasificador.
+ 
+Nos encontramos con el problema de que las caras han de estar de forma vertical casi perfecta en la imagen para que el clasificador sea capaz de detectar las caras, para ello como las caras no siempre estarna en dicho angulo perfecto, rotaremos la imagen 10 grados y 35 veces para obtener la imagen rotada en todos las variaciones de 10 grados y pasaremos cada frame girado al clasificador.  
 
+Ademas para evitar la repetición en las caras detectadas multiplicando el numero de victimas nos aseguramos de que la posición estimada de las victimas tenga que distar una separación mínima de la victima mas cercana a la posible nueva victima. Este mecanismo ha sido vital refinarlo bien para poder asegurar encontrar a las 6 victimas sin duplicar la aparición de ninguna victima, ni dejar de reconocer ciertas victimas por su cercanía con otras.
 ## Demostraciones  
 ### Espiral 1.5 metros de separación
 
@@ -54,5 +56,7 @@ https://github.com/user-attachments/assets/1613441e-bbe4-4989-87dc-23eaecaf6c2c
 https://github.com/user-attachments/assets/42274e8b-0fe8-4a1c-91df-6cee63e2e73f
 
 Observamos que se encuentran de manera correcta las 6 caras, para ello he mostrado el frame en el que se reconoce cada cara, siendo este reconocimiento único por ello aunque volvamos a pasar por encima de las mismas caras no cambia dicha imagen, ya que esta solo se actualiza cuando se encuentra una nueva victima.  
-En losdos intentos expuestos, podemos observar como una sutil separación de 20cm causa diferencia en el momento en el que se detectan las caras, concluyo que la separación de metro y medio es la mas idónea dada la altura elegida de forma que no sea redundante ni excesivamente distante en rotaciones.  
+
+En los dos intentos expuestos, podemos observar como una sutil separación de 20cm causa diferencia en el momento en el que se detectan las caras, concluyo que la separación de metro y medio es la mas idónea dada la altura elegida de forma que no sea redundante ni excesivamente distante en rotaciones.  
+
 He realizado también pruebas con valores como 1 metro o 2 metros siendo el primer valor muy redundante y generando un mayor tiempo de barrido por tanto barriendo menor area en  el tiempo de vuelo de 8 minutos limitado por la batería y en el caso de los 2 metros observamos el caso contrario donde no alcanza a detectar algunas caras porque no se visualizan correctamente en las imágenes que conseguimos del dron por una excesiva separación entre los recorridos de la espiral.
