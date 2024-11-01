@@ -18,7 +18,8 @@ Esta orientación se seguirá realizando mientras se avanza a una velocidad cons
 
 
 ## Detección de hueco
-
+Para la detección de hueco he utilizado también los 3 laseres, de forma que cogiendo el valor central del lateral y los extremos de los laseres delanteros y trasero correspondientes al lado equivalente al lateral. Comprobamos que dichas medidas sean todas superiores a 7 metros indicándonos que a priori no tenemos nada en todo el ancho de medidas de forma horizontal.  
+Decidí utilizar dichos laseres ya que otros laseres al no ser horizontales con el coche podrían dar detecciones que engañaran al sistema. 
 ![image](https://github.com/user-attachments/assets/9ff5815d-7d17-4ad0-b6ef-20b2d2363a86)
 
 
