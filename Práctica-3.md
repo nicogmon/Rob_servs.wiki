@@ -18,9 +18,12 @@ Esta orientación se seguirá realizando mientras se avanza a una velocidad cons
 
 
 ## Detección de hueco
-Para la detección de hueco he utilizado también los 3 laseres, de forma que cogiendo el valor central del lateral y los extremos de los laseres delanteros y trasero correspondientes al lado equivalente al lateral. Comprobamos que dichas medidas sean todas superiores a 7 metros indicándonos que a priori no tenemos nada en todo el ancho de medidas de forma horizontal.  
-Decidí utilizar dichos laseres ya que otros laseres al no ser horizontales con el coche podrían dar detecciones que engañaran al sistema. 
-![image](https://github.com/user-attachments/assets/9ff5815d-7d17-4ad0-b6ef-20b2d2363a86)
+Para la detección de hueco he utilizado también los 3 láseres, de forma que cogiendo el valor central del lateral y los extremos de los láseres delanteros y trasero correspondientes al lado equivalente al lateral. Comprobamos que dichas medidas sean todas superiores a 7 metros indicándonos que a priori no tenemos nada en todo el ancho de medidas de forma horizontal.  
+Decidí utilizar dichos láseres ya que otros láseres al no ser horizontales con el coche podrían dar detecciones que engañaran al sistema. Así mismo, para evitar que un obstáculo, de un tamaño menor a la distancia entre el láser central y el extremo de uno de los láseres, pudiera interferir, también compruebo los láseres diagonales, en los angulos de 45 y 135 grados del láser lateral. De esta forma podemos estar seguros completamente de la existencia del hueco.  
+Una vez seguros del hueco seguimos avanzando en la dirección deseada, hasta que el coche alcance la posición, en la cual, el láser extremo trasero nos de una medida mas cercana, que la establecida como hueco, de tal forma que consideramos que el coche ya se encuentra bien posicionado alineado con el coche a su derecha. Una vez alcanzada dicha posición iniciaremos la fase de aparcamiento.  
+
+![image](https://github.com/user-attachments/assets/9ff5815d-7d17-4ad0-b6ef-20b2d2363a86)  
+En la imagen podemos observar que todas las medidas anteriormente descritas daran valores muy altos o inf cuando nos encontramso situados en las proximidades del hueco.
 
 
 
