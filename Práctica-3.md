@@ -4,7 +4,7 @@
 Para la resolución de este ejercicio se nos plantea diseñar un sistema de aparcamiento automatico que sea capaz de circular por una calle dada, reconocer posibles huecos donde aparcar y realizar la maniobra de aparcamiento sin chocar con ningun otro coche ni salirse de la carretera.
 
 ## Detección de dirección de la calle
-
+Para la hallar la dirección que sigue la calle y los coches aparcado, utilizo los 3 láseres y el método np.linalg.svd() de la biblioteca numpy , este método nos dará la dirección de la recta de regresión de los puntos obtenidos de unas medidas de láser, en mi caso he realizado ese método con las medidas obtenidas por los láseres de forma separadas y he utilizado el segundo valor que devuelve la función y que nos indica la varianza que tienen los puntos usados para definir la recta comentada anteriormente basándome en este valor decido cual de las 3 es mas fiable para escoger cual sera la dirección de la calle. La dirección obtenida se obtiene usando el láser como referencia sobre el eje que se especifica en la función de parseado del láser por lo que tendremos que ajustar el angulo obtenido de la función al eje de gazebo aplicando una la rotación correspondiente al eje del láser respeto al eje del coche y a su vez la rotación del eje del coche al eje de gazebo que la obtenemos con valor de yaw.
 
 ## Orientación
 En este caso yo he decidido dividir la navegación en dos subfases separadas. En la primera fase, tratamos de acercar el coche a una distancia conveniente para el posterior aparcamiento. En la segunda fase, nos orientamos según el angulo en el que se desarrolla la calle, que habremos calculado previamente.
