@@ -19,7 +19,8 @@ Esta orientación se seguirá realizando mientras se avanza a una velocidad cons
 
 ## Detección de hueco
 
-![image](https://github.com/user-attachments/assets/0f7dee7f-cf27-4ee8-aa2b-02af7afdc0a4)
+![image](https://github.com/user-attachments/assets/9ff5815d-7d17-4ad0-b6ef-20b2d2363a86)
+
 
 
 ## Aparcamiento
