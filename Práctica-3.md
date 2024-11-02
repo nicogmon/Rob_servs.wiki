@@ -28,16 +28,14 @@ En la imagen podemos observar que todas las medidas anteriormente descritas dara
 
 
 ## Aparcamiento
-Para la maniobra de aparcamiento descomponemos el movimiento en dos fases, formados por dos giros avanzando marcha atras. Como se comentaba antes el coche esta colocado en posicion paralela al coche siguiente al hueco. 
-La primera fase de la maniobra sera un giro, bsucando alcanzar un giro de 45º positivos sobre nuestra posicion, en este caso no tenmos en cuenta nada que no esl giro ya que por la posicion especificada no hay riesgos de colisión ni fallo ya que la velocidad se mantiene contantes y el angulo de giro esta controlado por un P que haya las velocidades angulares en funcion de la diferencia de angulo entre el deseado y el actual.  
-Para la segunda maniobra invertiremos la direccion de gir buscando volver a ese primer angulo en el que nos encontrabmaos que es el mismoq ue la direccion de la calle aqui si que tenemos en cuenta que pudieramos chocar con la parte trasera comprobando lso laseres trasero en todo momento y si la distancia minima fuera muy pequeña corregiriamos el angulo restante para alcanzar con nuestro objetivo volviendo a invertir la direccion de giro tambien inviertiendo la direccion del avance cambiando a velocidad constante positiva.
+Para la maniobra de aparcamiento descomponemos el movimiento en dos fases, formados por dos giros avanzando marcha atrás. Como se comentaba antes el coche esta colocado en posición paralela al coche siguiente al hueco. 
+La primera fase de la maniobra sera un giro, buscando alcanzar un giro de 45º positivos sobre nuestra posición, en este caso no tenemos en cuenta nada que no sea el giro ya que por la posición especificada no hay riesgos de colisión ni fallo ya que la velocidad se mantiene contantes y el angulo de giro esta controlado por un controlador P del que obtenemos las velocidades angulares en función de la diferencia de angulo entre el deseado y el actual. Ademas el angulo de giro esta limitado a una velocidad máxima de 0.3 por lo que no podría haber colisión .  
+Para la segunda maniobra invertiremos la dirección de giro buscando volver a ese primer angulo en el que nos encontrábamos que es el mismo que la dirección de la calle aquí si que tenemos en cuenta que pudiéramos chocar con la parte trasera comprobando los láseres trasero en todo momento y si la distancia mínima fuera muy pequeña corregiríamos el angulo restante para alcanzar con nuestro objetivo volviendo a invertir la dirección de giro también invirtiendo la dirección del avance cambiando a velocidad constante positiva.
   
-
-### Posibles casos de fallo 
-
   
 ## Demostraciones  
 
+[Screencast from 2024-11-01 10-47-50.webm](https://github.com/user-attachments/assets/1655c300-1676-4a03-a0e6-741a09f60a97)
 
 
 
