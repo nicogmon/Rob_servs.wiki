@@ -43,3 +43,4 @@ Para la segunda maniobra invertiremos la dirección de giro buscando volver a es
 [Screencast from 2024-11-02 11-22-02.webm](https://github.com/user-attachments/assets/b583ffde-3d97-4690-ba12-d21ff17a339c)
 
 
+[Screencast from 2024-11-04 13-29-03.webm](https://github.com/user-attachments/assets/0859672c-9d23-4775-a584-bf0a68a24dc4)
