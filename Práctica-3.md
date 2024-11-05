@@ -17,13 +17,19 @@ Una vez estamos lo suficientemente bien ubicados en la calle en cuanto a distanc
 Esta orientación se seguirá realizando mientras se avanza a una velocidad constante de 1 m/s hasta que se inicie la maniobra de aparcamiento.
 
 
-## Detección de hueco
+## Detección de hueco  
+### Método básico  
 Para la detección de hueco he utilizado también los 3 láseres, de forma que cogiendo el valor central del lateral y los extremos de los láseres delanteros y trasero correspondientes al lado equivalente al lateral. Comprobamos que dichas medidas sean todas superiores a 7 metros indicándonos que a priori no tenemos nada en todo el ancho de medidas de forma horizontal.  
 Decidí utilizar dichos láseres ya que otros láseres al no ser horizontales con el coche podrían dar detecciones que engañaran al sistema. Así mismo, para evitar que un obstáculo, de un tamaño menor a la distancia entre el láser central y el extremo de uno de los láseres, pudiera interferir, también compruebo los láseres diagonales, en los angulos de 45 y 135 grados del láser lateral. De esta forma podemos estar seguros completamente de la existencia del hueco.  
-Una vez seguros del hueco seguimos avanzando en la dirección deseada, hasta que el coche alcance la posición, en la cual, el láser extremo trasero nos de una medida mas cercana, que la establecida como hueco, de tal forma que consideramos que el coche ya se encuentra bien posicionado alineado con el coche a su derecha. Una vez alcanzada dicha posición iniciaremos la fase de aparcamiento.  
-
+Una vez seguros del hueco seguimos avanzando en la dirección deseada, hasta que el coche alcance la posición, en la cual, el láser extremo trasero nos de una medida mas cercana, que la establecida como hueco, de tal forma que consideramos que el coche ya se encuentra bien posicionado alineado con el coche a su derecha. Una vez alcanzada dicha posición iniciaremos la fase de aparcamiento.    
 ![image](https://github.com/user-attachments/assets/9ff5815d-7d17-4ad0-b6ef-20b2d2363a86)  
-En la imagen podemos observar que todas las medidas anteriormente descritas daran valores muy altos o inf cuando nos encontramso situados en las proximidades del hueco.
+En la imagen podemos observar que todas las medidas anteriormente descritas daran valores muy altos o inf cuando nos encontramos situados en las proximidades del hueco.  
+
+### Detección por área rectangular  
+Mejoramos la detección de hueco estableciendo unos limites relativos a nuestro conformando un rectángulo de are ligeramente superior al área del coche y teniendo en cuenta nuestra separación respecto a los coches para poder ubicar de forma correcta el área rectangular en la posición que ocupara el coche una vez aparcado. Definiendo este área relativa podemos asegurarnos de que no hay ningún obstáculo, utilizando las coordenadas de los puntos detectados por nuestros láseres expresados en el marco de coordenadas relativas de nuestro coche. De tal forma que aunque tuviéramos un objeto de pequeño tamaño sabemos de una manera robusta y confiable que seria detectado y concluiríamos que no existe un hueco adecuado en dicha localización.
+
+
+
 
 
 
@@ -31,7 +37,10 @@ En la imagen podemos observar que todas las medidas anteriormente descritas dara
 Para la maniobra de aparcamiento descomponemos el movimiento en dos fases, formados por dos giros avanzando marcha atrás. Como se comentaba antes el coche esta colocado en posición paralela al coche siguiente al hueco. 
 La primera fase de la maniobra sera un giro, buscando alcanzar un giro de 45º positivos sobre nuestra posición, en este caso no tenemos en cuenta nada que no sea el giro ya que por la posición especificada no hay riesgos de colisión ni fallo ya que la velocidad se mantiene contantes y el angulo de giro esta controlado por un controlador P del que obtenemos las velocidades angulares en función de la diferencia de angulo entre el deseado y el actual. Ademas el angulo de giro esta limitado a una velocidad máxima de 0.3 por lo que no podría haber colisión .  
 Para la segunda maniobra invertiremos la dirección de giro buscando volver a ese primer angulo en el que nos encontrábamos que es el mismo que la dirección de la calle aquí si que tenemos en cuenta que pudiéramos chocar con la parte trasera comprobando los láseres trasero en todo momento y si la distancia mínima fuera muy pequeña corregiríamos el angulo restante para alcanzar con nuestro objetivo volviendo a invertir la dirección de giro también invirtiendo la dirección del avance cambiando a velocidad constante positiva.
-  
+## Manejo de casos 
+En caso de tener coche tanto delante como detrás a la hora de aparcar, como es dado el caso 
+del ejercicio tendremos mayor cantidad de información pero también una ligera mayor complejidad ya que tendremos que evitar choques en diferentes ocasiones como esta descrito anteriormente.   
+En el caso de encontrarnos una calle con coches únicamente antes del hueco para aparcar tendremos que decidir cuando damos por suficiente el avance antes de considerar que no tendremos coche de referencia delantero, en mi caso lo he implementado con un timer ya que llevamos una velocidad constante y una vez medido el tiempo suficiente para que aparque en la condición anterior y haber añadido un pequeño margen ya tenemos el tiempo que debe alcanzar antes de comenzar la maniobra de aparcamiento. De esta forma lo mas seguro es que no tengamos que realizar ninguna corrección aunque la corrección respecto al vehículo trasero seguirá presente 
   
 ## Demostraciones  
 
