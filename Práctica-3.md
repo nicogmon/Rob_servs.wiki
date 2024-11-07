@@ -43,13 +43,15 @@ del ejercicio tendremos mayor cantidad de información pero también una ligera 
 En el caso de encontrarnos una calle con coches únicamente antes del hueco para aparcar tendremos que decidir cuando damos por suficiente el avance antes de considerar que no tendremos coche de referencia delantero, en mi caso lo he implementado con un timer ya que llevamos una velocidad constante y una vez medido el tiempo suficiente para que aparque en la condición anterior y haber añadido un pequeño margen ya tenemos el tiempo que debe alcanzar antes de comenzar la maniobra de aparcamiento. De esta forma lo mas seguro es que no tengamos que realizar ninguna corrección aunque la corrección respecto al vehículo trasero seguirá presente 
   
 ## Demostraciones  
-
-[Screencast from 2024-11-01 10-47-50.webm](https://github.com/user-attachments/assets/1655c300-1676-4a03-a0e6-741a09f60a97)
+### Simulación sin variaciones
+[Screencast from 2024-11-01 10-47-50.webm](https://github.com/user-attachments/assets/1655c300-1676-4a03-a0e6-741a09f60a97)  
+### Simulaciones variando el angulo de inicio
 
 [Screencast from 2024-11-02 11-20-25.webm](https://github.com/user-attachments/assets/7133fc88-256f-454b-9196-6f470c323e07)
 
 
 [Screencast from 2024-11-02 11-22-02.webm](https://github.com/user-attachments/assets/b583ffde-3d97-4690-ba12-d21ff17a339c)
 
+### Simulación sin coches delante del hueco 
 
 [Screencast from 2024-11-04 13-29-03.webm](https://github.com/user-attachments/assets/0859672c-9d23-4775-a584-bf0a68a24dc4)
