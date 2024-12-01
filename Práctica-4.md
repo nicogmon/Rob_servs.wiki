@@ -7,15 +7,24 @@ El escenario consiste en un *warehouse* donde el robot debe desplazarse hacia un
 ## Planificación de la Ruta 
 Para la planificación de la ruta utilizaremos el ejemplo que se nos proporciona sobre calculo de ruta con ompl, añadiendo algunos otros parámetros para conseguir una ruta mejor. Para el calculo de la ruta utilizaremos coordenadas en pixeles y tendremos que ajustar las coordenadas a los ejes de referencia de ompl como se explicara mas adelante.
 
-### Parámetros Especiales de OMPL
+### Parámetros generales de OMPL
 Para la planificación se utiliza el espacio de estados **SE(2)**, el cual incorpora posiciones en 2D y orientación (X, Y, yaw). Se define un espacio de trabajo delimitado por las dimensiones del mapa (415 x 279 píxeles).  
 
 **Configuraciones principales:**
 - **Validador de Estados:** Implementado a través de `isStateValid`, que evalúa si un estado está libre de colisiones, verificando las posiciones y la orientación del robot dentro del mapa.
 - **Validador de Movimiento:** El validador `OrientationMotionValidator` asegura que el robot esté correctamente orientado hacia el objetivo antes de realizar un movimiento.
 - **Planificador:** Se utiliza el algoritmo **RRT\*** con un rango de conexión configurado en 10 unidades y un sesgo hacia el objetivo de 0.8.
-
-### `isStateValid`  
+### Parametros especiales de OMPL
+Para afinar el resultado obtenido por nuestro planificado he utilizado las siguientes instrucciones para la definición de algunos parámetros: 
+`si.setStateValidityCheckingResolution(0.01)`  
+La resolución de validez determina qué tan densamente se evalúan los estados en una conexión para detectar colisiones, lo que nos permite valorar los estados de forma bastante precisa, consiguiendo una navegación precisa.  
+`planner = og.RRTstar(si)`     
+Para esta tarea cambiamos el planificador por defecto haciendo uso de este planificador que se comporta de una manera mas "inteligente" dirigiendo la búsqueda de una manera mas adecuada.  
+`planner.setRange(10)`   
+El rango determina el paso máximo que puede dar el planificador al extender el árbol hacia un nuevo nodo. Esto nos permite tener control sobre la precisión de la ruta y controlar dependiendo de las distancia entre el inicio y el objetivo el tamaño que nos parezca oportuno dar entre estados dada dicha distancia. de forma que podamos realizar una navegación precisa pero fluida.   
+`planner.setGoalBias(0.8)`
+El goal bias indica qué porcentaje de las muestras generadas se dirige directamente hacia el objetivo de esta manera evitamos que el árbol tienda a expandirse por zonas que no se acercan al objetivo y se centre en encontrar una ruta dirigida de la manera mas directa posible hacia el objetivo.  
+### `isStateValid`    
 Evalúa la validez de un estado basándose en las siguientes reglas:  
 - Verifica que el robot esté completamente dentro de áreas válidas del mapa.
 - Genera un rectángulo rotado que representa la posición del robot, el cual se valida contra el mapa binarizado.
@@ -44,39 +53,11 @@ Para ello se utilizan funciones de normalización para garantizar que los ángul
 
 ### Estados de Navegación  
 La navegación se organiza en tres estados principales:
-1. **TURN:** Rotación hacia el objetivo.
+1. **TURN:** Rotación hacia el objetivo. Se calcula el angulo de giro relativo desde nuestra posicion al posicion deseada del path.
 2. **FWD:** Avance en línea recta hacia el subobjetivo. Se mantiene corrección de angulo con velocidad angular para evitar desviaciones. 
 3. **ROTATE:** Ajuste final de orientación al alcanzar el destino.
 
 El proceso de navegación calcula continuamente las posiciones relativas y el ángulo hacia el objetivo utilizando la función `absolute2relative`.
 
----
 
-## Código Destacado  
 
-### Planificación
-Se define la planificación de la ruta con la función `plan`, que:
-1. Configura el espacio de estados y la validez de movimientos.
-2. Define el estado inicial y el objetivo en términos de posición y orientación.
-3. Utiliza **RRT\*** para buscar un camino óptimo.
-4. Genera una representación visual del camino encontrado en el mapa.
-
-### Transformaciones de Coordenadas
-Funciones clave:
-- `coord_transform`: Convierte coordenadas de Gazebo a mapa.
-- `inv_coord_transform`: Convierte coordenadas de mapa a Gazebo.
-
-### Validación de Estados
-La función `isStateValid` genera un rectángulo rotado alrededor del robot y valida que todos los píxeles sean transitables. Esto se realiza con operaciones de máscara en el mapa binarizado.
-
-### Erosión del Mapa
-La función `map_erode` utiliza operaciones morfológicas para engrosar las paredes y mejorar la detección de colisiones.
-
----
-
-## Detalles Adicionales  
-- El mapa utilizado tiene dimensiones de 415 x 279 píxeles y se obtiene mediante `GUI.getMap`.  
-- Las coordenadas de las estanterías están predefinidas en un sistema de referencia global y se transforman para integrarse en la planificación.  
-- La navegación utiliza un enfoque secuencial basado en subobjetivos generados por el planificador.
-
-**Estado Final:** El robot debe ser capaz de completar la tarea de recoger y devolver una estantería de manera eficiente y segura.
