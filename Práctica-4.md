@@ -59,5 +59,22 @@ La navegación se organiza en tres estados principales:
 
 El proceso de navegación calcula continuamente las posiciones relativas y el ángulo hacia el objetivo utilizando la función `absolute2relative`.
 
+## Demostraciones
+
+### Sin OrientationMotionValidator
+[shelve1.webm](https://github.com/user-attachments/assets/683d4300-3406-40ba-a966-96c2a4ab72d0)
 
 
+[shelve5_col.webm](https://github.com/user-attachments/assets/adafe56d-22a6-4084-8d4c-085e93545784)
+
+Se puede observar que no se mantienen los ángulos relativos a la dirección de los segmentos del path provocando en el segundo vídeo una colisión entre estanterías.
+
+
+
+https://github.com/user-attachments/assets/056206af-afa8-4a43-b53b-0096dc05ae82
+
+
+
+https://github.com/user-attachments/assets/66c2b93c-da96-4ffb-a175-04aa3004bab0
+
+En estos dos casos podemos observar que si que se mantiene mayormente una dirección adecuada para poder navegar, la implementación del motion planner no termina de funcionar de manera perfecta debido a el estilo de robot que usamos y su espacio de estados que no define de por si estas restricciones angulares que si definirían una dinámica ackerman por la imposibilidad de girar sobre si mismo.
