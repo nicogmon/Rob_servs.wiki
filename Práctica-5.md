@@ -56,24 +56,29 @@ Calculamos la inversa de la matriz obtenida. Esto se debe a que la matriz inicia
 
 
 **odom2cam**  
-
-
-
-
-
+Acabamos ya con la última matriz que nos relacionará el eje de gazebo con el eje de nuestro robot para ello solo deberemos multiplicar las dos matrices anteriormente calculadas de la siguiente manera:  
+**odom2bal x bal2cam = odom2cam**
+Con esto ya tendremos la transformada final que nos servirás para poder sacar la posición del robot.
 
 ### Cálculo de posición final
-
+Para el calculo de la posición simplemente tendremos que extraer el vector de traslación y quedarnos con las dos primeras coordenadas x e y que serán nuestra localización en los ejes de gazebo y la que representaremos en el mapa.
+Por otra parte deberemos calcular la rotación yaw del robot para estar completamente localizados. Para esto realizaremos los siguientes calculos:  
+``` python
+pitch = math.atan2(
+            -odom2cam[2][0], math.sqrt(odom2cam[0][0] * odom2cam[0][0] + odom2cam[1][0] * odom2cam[1][0])
+        )
+yaw = math.atan2(odom2cam[1][0] / math.cos(pitch), odom2cam[0][0] / math.cos(pitch)) + math.pi/2
+```
 
 
 ## Navegación  
-
-
-
+Para la navegación dado que no era el objetivo de la practica he implementado una navegación completamente aleatoria que cada 3 segundos asigna unas velocidades lineales y angulares aleatorias entre unos limites definidos para evitar movimientos muy bruscos. Ademas en caso de no encontrar ninguna etiqueta el robot se para y gira sobre si mismo hasta volver a tener una detección de etiqueta y poder localizarse.
 
 
 ## Demostraciones
+[Screencast from 2024-12-27 15-09-45.webm](https://github.com/user-attachments/assets/12045d7f-ad73-4e66-82fb-4c74b2aa9772)
+
+[Screencast from 2024-12-27 15-11-26.webm](https://github.com/user-attachments/assets/b3cedc7e-5421-4f15-836c-2b8419e0e1c8)
 
 
 
-En estos dos casos podemos observar que si que se mantiene mayormente una dirección adecuada para poder navegar, la implementación del motion planner no termina de funcionar de manera perfecta debido a el estilo de robot que usamos y su espacio de estados que no define de por si estas restricciones angulares que si definirían una dinámica ackerman por la imposibilidad de girar sobre si mismo.
