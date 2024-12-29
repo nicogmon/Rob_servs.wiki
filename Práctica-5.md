@@ -80,5 +80,7 @@ Para la navegación dado que no era el objetivo de la practica he implementado u
 
 [Screencast from 2024-12-27 15-11-26.webm](https://github.com/user-attachments/assets/b3cedc7e-5421-4f15-836c-2b8419e0e1c8)
 
+[Screencast from 2024-12-29 20-45-39.webm](https://github.com/user-attachments/assets/56a240ca-e15c-4153-ab1a-1130ef5ace6c)
+
 
 
