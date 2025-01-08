@@ -10,7 +10,7 @@ Además, para facilitar la depuración del código, dibujamos la bounding box de
 Con esta información, disponemos de un diccionario que asocia los identificadores de las etiquetas detectadas con sus correspondientes ubicaciones en el mundo de Gazebo.
 
 ### Cáculo de Matrices de tranformación 
-**odom2bal** 
+**odom2bal**   
 En primer lugar, debemos calcular la matriz de transformación que relaciona el sistema de coordenadas de **Gazebo** con la posición de las diferentes balizas.
 
 Para ello, la matriz de transformación estará compuesta por:  
